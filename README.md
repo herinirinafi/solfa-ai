@@ -16,7 +16,7 @@ npm run dev
 
 L’interface charge désormais les projets via l’API NestJS. Si l’API n’est pas démarrée, le Dashboard conserve les données de démonstration pour permettre la visualisation de l’UI.
 
-Le service API écoute sur `http://localhost:4000/api`. Il expose les projets, l’upload audio et les jobs BullMQ d’analyse. Le worker contient une sortie déterministe temporaire, prête à être remplacée par l’appel FastAPI.
+Le service API écoute sur `http://localhost:4000/api`. Il expose les projets, l’upload audio et les jobs BullMQ d’analyse. Au Jalon 5, le worker transmet l’audio à FastAPI, persiste la tonalité, le tempo, la mesure et les événements Sol-fa dans PostgreSQL, puis l’éditeur recharge ces résultats.
 
 ## Parcours livré dans le prototype
 

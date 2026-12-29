@@ -2,9 +2,12 @@
 
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { ApiProject, solfaApi } from "@/lib/api";
+import AnalysisLive from "@/components/AnalysisLive";
+import MusicValidation from "@/components/MusicValidation";
+import TranscriptionEditor from "@/components/TranscriptionEditor";
 
 type Screen = "dashboard" | "new" | "audio" | "analysis" | "validation" | "editor";
-type Project = { title: string; date: string; status: "Terminé" | "Brouillon"; duration: string; key: string };
+type Project = { id?: string; title: string; date: string; status: "Terminé" | "Brouillon"; duration: string; key: string };
 
 const demoProjects: Project[] = [
   { title: "Amazing Grace", date: "Aujourd’hui, 10:42", status: "Terminé", duration: "01:18", key: "Sol majeur" },
@@ -45,6 +48,7 @@ export default function SolfaApp() {
   const [recording, setRecording] = useState(false);
   const [tempo, setTempo] = useState("92");
   const [tonic, setTonic] = useState("Do");
+  const [analysisProject, setAnalysisProject] = useState<ApiProject | null>(null);
 
   const stepIndex = Math.max(0, ["new", "audio", "analysis", "validation", "editor"].indexOf(screen));
   useEffect(() => { if (screen === "dashboard") solfaApi.listProjects().then((items) => setDashboardProjects(items.map(toProject))).catch(() => undefined); }, [screen]);
@@ -59,14 +63,35 @@ export default function SolfaApp() {
     catch (error) { setApiError(error instanceof Error ? error.message : "Impossible de lancer l’analyse"); }
   };
 
+  const completeAnalysis = (project: ApiProject) => { setAnalysisProject(project); setTonic(project.tonic ?? "Do"); setTempo(String(project.tempoBpm ?? 92)); setScreen("validation"); };
+  const openProject = async (id?: unknown) => {
+    const projects = typeof id === "string" ? [] : await solfaApi.listProjects();
+    const clickedText = typeof id === "object" && id && "currentTarget" in id ? String((id as { currentTarget?: { textContent?: string } }).currentTarget?.textContent ?? "") : "";
+    const selectedId = typeof id === "string" ? id : projects.find((project) => clickedText.includes(project.title))?.id ?? projects[0]?.id;
+    if (selectedId) {
+      const project = await solfaApi.getProject(selectedId);
+      setProjectId(selectedId); setAnalysisProject(project); setTitle(project.title); setTonic(project.tonic ?? "Do"); setTempo(String(project.tempoBpm ?? 92));
+    }
+    setScreen("editor");
+  };
+  const confirmValidation = async () => {
+    try {
+      if (projectId) {
+        await solfaApi.updateMusicSettings(projectId, { tonic, keySignature: analysisProject?.keySignature ?? "major", tempoBpm: Number(tempo), timeSignature: analysisProject?.timeSignature ?? "4/4" });
+        setAnalysisProject(await solfaApi.getProject(projectId));
+      }
+      setScreen("editor");
+    } catch (error) { setApiError(error instanceof Error ? error.message : "Impossible d’enregistrer les paramètres"); }
+  };
+
   const screenContent = useMemo(() => {
     if (screen === "new") return <NewProject title={title} setTitle={setTitle} onNext={createProject} />;
     if (screen === "audio") return <AudioSource file={selectedFile} recording={recording} setRecording={setRecording} handleFile={handleFile} onNext={launchAnalysis} />;
-    if (screen === "analysis") return <Analysis onNext={() => setScreen("validation")} />;
-    if (screen === "validation") return <Validation tonic={tonic} setTonic={setTonic} tempo={tempo} setTempo={setTempo} onNext={() => setScreen("editor")} />;
-    if (screen === "editor") return <Editor title={title || "Mélodie sans titre"} tonic={tonic} tempo={tempo} onBack={() => setScreen("validation")} />;
-    return <Dashboard projects={dashboardProjects} onNew={startProject} onOpen={() => setScreen("editor")} />;
-  }, [screen, title, selectedFile, recording, tonic, tempo, dashboardProjects]);
+    if (screen === "analysis") return <AnalysisLive projectId={projectId} onComplete={completeAnalysis} />;
+    if (screen === "validation") return <MusicValidation project={analysisProject} tonic={tonic} setTonic={setTonic} tempo={tempo} setTempo={setTempo} onNext={confirmValidation} />;
+    if (screen === "editor") return <TranscriptionEditor title={title || "Mélodie sans titre"} tonic={tonic} tempo={tempo} timeSignature={analysisProject?.timeSignature ?? "4/4"} events={analysisProject?.events ?? []} onBack={() => setScreen("validation")} />;
+    return <Dashboard projects={dashboardProjects} onNew={startProject} onOpen={openProject} />;
+  }, [screen, title, selectedFile, recording, tonic, tempo, dashboardProjects, projectId, analysisProject]);
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -86,9 +111,9 @@ export default function SolfaApp() {
   </div>;
 }
 
-function toProject(project: ApiProject): Project { return { title: project.title, date: new Date(project.updatedAt).toLocaleDateString("fr-FR"), status: project.status === "COMPLETED" || project.status === "TRANSCRIBED" ? "Terminé" : "Brouillon", duration: project.sourceDurationMs ? `${Math.round(project.sourceDurationMs / 1000)}s` : "—", key: [project.tonic, project.keySignature].filter(Boolean).join(" ") || "À analyser" }; }
+function toProject(project: ApiProject): Project { return { id: project.id, title: project.title, date: new Date(project.updatedAt).toLocaleDateString("fr-FR"), status: project.status === "COMPLETED" || project.status === "TRANSCRIBED" ? "Terminé" : "Brouillon", duration: project.sourceDurationMs ? `${Math.round(project.sourceDurationMs / 1000)}s` : "—", key: [project.tonic, project.keySignature].filter(Boolean).join(" ") || "À analyser" }; }
 
-function Dashboard({ projects, onNew, onOpen }: { projects: Project[]; onNew: () => void; onOpen: () => void }) {
+function Dashboard({ projects, onNew, onOpen }: { projects: Project[]; onNew: () => void; onOpen: (id?: unknown) => void }) {
   return <><div className="page-heading"><div><div className="eyebrow">MARDI 18 JUIN 2024</div><h1>Bonjour, Heri</h1><p>Transformons vos mélodies en musique lisible.</p></div><button className="primary-button" onClick={onNew}><Icon name="plus" size={18}/>Nouveau projet</button></div>
     <section className="stats-grid"><div className="stat-card"><span className="stat-icon purple"><Icon name="folder"/></span><div><strong>12</strong><span>Projets créés</span></div><em>+2 ce mois</em></div><div className="stat-card"><span className="stat-icon green"><Icon name="check"/></span><div><strong>8</strong><span>Transcriptions terminées</span></div><em>67% du total</em></div><div className="stat-card"><span className="stat-icon orange"><Icon name="play"/></span><div><strong>24<span className="unit">min</span></strong><span>Temps transcrit</span></div><em>+8 min ce mois</em></div></section>
     <div className="dashboard-grid"><section className="card projects-card"><div className="section-head"><div><h2>Projets récents</h2><p>Retrouvez vos dernières créations</p></div><button className="text-button" onClick={onOpen}>Voir tous <Icon name="arrow" size={15}/></button></div><div className="project-table"><div className="table-head"><span>NOM DU PROJET</span><span>DERNIÈRE MODIFICATION</span><span>STATUT</span><span>DURÉE</span><span/></div>{projects.map((project, i) => <button className="project-row" key={project.title} onClick={onOpen}><span className="project-name"><span className={`note-badge note-${i}`}><Icon name="play" size={14}/></span><span><strong>{project.title}</strong><small>{project.key}</small></span></span><span className="muted">{project.date}</span><span><b className={project.status === "Terminé" ? "status done-status" : "status draft-status"}><i/>{project.status}</b></span><span className="muted">{project.duration}</span><Icon name="chevron" size={16}/></button>)}</div></section><aside className="card quick-card"><div className="quick-orb"><Icon name="sparkle" size={20}/></div><h2>Prêt à capturer<br/>une idée ?</h2><p>Enregistrez une mélodie ou importez un fichier audio pour commencer.</p><button className="secondary-button" onClick={onNew}>Commencer une transcription <Icon name="arrow" size={16}/></button><div className="quick-note"><Icon name="check" size={15}/> Jusqu’à 3 minutes par projet</div><div className="quick-note"><Icon name="check" size={15}/> WAV, MP3 ou M4A</div></aside></div>

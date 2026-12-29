@@ -1,3 +1,20 @@
+export type ApiDetectedEvent = {
+  id: string;
+  measure: number;
+  beat: number;
+  midiNote?: number | null;
+  solfaDegree?: string | null;
+  durationBeats: number;
+  confidence?: number | null;
+};
+
+export type ApiAnalysisJob = {
+  id: string;
+  status: string;
+  progress: number;
+  errorCode?: string | null;
+};
+
 export type ApiProject = {
   id: string;
   title: string;
@@ -6,8 +23,11 @@ export type ApiProject = {
   tonic?: string | null;
   keySignature?: string | null;
   tempoBpm?: number | null;
+  timeSignature?: string | null;
   updatedAt: string;
   createdAt: string;
+  events?: ApiDetectedEvent[];
+  analysisJobs?: ApiAnalysisJob[];
 };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:4000/api';
@@ -31,5 +51,6 @@ export const solfaApi = {
   },
   startAnalysis: (projectId: string) => request<{ id: string }>(`/projects/${projectId}/analysis`, { method: 'POST' }),
   getAnalysis: (projectId: string) => request<{ status: string; progress: number } | null>(`/projects/${projectId}/analysis`),
+  getProject: (projectId: string) => request<ApiProject>(`/projects/${projectId}`),
   updateMusicSettings: (projectId: string, values: { tonic: string; keySignature: string; tempoBpm: number; timeSignature: string }) => request<ApiProject>(`/projects/${projectId}/music-settings`, { method: 'PATCH', body: JSON.stringify(values) }),
 };
