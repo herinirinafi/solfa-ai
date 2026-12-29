@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  DRAFT
+  AUDIO_READY
+  ANALYZING
+  REVIEW_REQUIRED
+  TRANSCRIBED
+  EDITING
+  COMPLETED
+  ERROR
+}
+
+enum AnalysisStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum ExportStatus {
+  QUEUED
+  READY
+  FAILED
+}
+
+model User {
+  id          String    @id @default(uuid()) @db.Uuid
+  email       String    @unique
+  displayName String
+  createdAt   DateTime  @default(now())
+  projects    Project[]
+}
+
+model Project {
+  id              String         @id @default(uuid()) @db.Uuid
+  userId          String         @db.Uuid
+  title           String
+  status          ProjectStatus  @default(DRAFT)
+  sourceAudioUrl  String?
+  sourceFileName  String?
+  sourceMimeType  String?
+  sourceDurationMs Int?
+  tonic           String?
+  keySignature    String?
+  tempoBpm        Int?
+  timeSignature   String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analysisJobs    AnalysisJob[]
+  events          DetectedEvent[]
+  lyrics          LyricSyllable[]
+  exports         Export[]
+
+  @@index([userId, updatedAt])
+}
+
+model AnalysisJob {
+  id          String         @id @default(uuid()) @db.Uuid
+  projectId   String         @db.Uuid
+  status      AnalysisStatus @default(QUEUED)
+  progress    Int            @default(0)
+  errorCode   String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime       @default(now())
+  project     Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+}
+
+model DetectedEvent {
+  id             String  @id @default(uuid()) @db.Uuid
+  projectId      String  @db.Uuid
+  measure        Int
+  beat           Float
+  midiNote       Int?
+  solfaDegree    String?
+  durationBeats  Float
+  isRest         Boolean @default(false)
+  confidence     Float?
+  project        Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, measure, beat])
+}
+
+model LyricSyllable {
+  id        String  @id @default(uuid()) @db.Uuid
+  projectId String  @db.Uuid
+  eventId   String?
+  text      String
+  position  Int
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, position])
+}
+
+model Export {
+  id        String       @id @default(uuid()) @db.Uuid
+  projectId String       @db.Uuid
+  format    String
+  fileUrl   String?
+  status    ExportStatus @default(QUEUED)
+  createdAt DateTime     @default(now())
+  project   Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}

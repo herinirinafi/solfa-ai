@@ -1,0 +1,28 @@
+{
+  "name": "solfa-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "api:dev": "npm --prefix api run start:dev",
+    "api:build": "npm --prefix api run build",
+    "db:generate": "npm --prefix api run prisma:generate",
+    "db:migrate": "npm --prefix api run prisma:migrate",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "14.2.18",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@next/swc-win32-x64-msvc": "^14.2.18",
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "typescript": "5.7.2"
+  }
+}

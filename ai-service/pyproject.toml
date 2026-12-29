@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solfa-ai-service"
+version = "0.1.0"
+description = "Pitch and note extraction primitives for SOLFA AI"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<3", "fastapi>=0.115,<1", "python-multipart>=0.0.9,<1", "uvicorn[standard]>=0.30,<1"]
+
+[project.scripts]
+solfa-pitch = "solfa_ai.cli:main"
+solfa-api = "solfa_ai.api:run"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
