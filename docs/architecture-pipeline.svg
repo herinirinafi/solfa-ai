@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture pipeline complete de SOLFA AI</title>
+  <desc id="desc">Flux entre le navigateur, Next.js, NestJS, PostgreSQL, Redis BullMQ, le worker audio, FastAPI et Hugging Face.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f8f7fc"/><stop offset="1" stop-color="#eef1ff"/></linearGradient>
+    <linearGradient id="purple" x1="0" x2="1"><stop offset="0" stop-color="#6558d9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <linearGradient id="teal" x1="0" x2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#27204a" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7c72a6"/></marker>
+    <style>
+      .title { font: 700 34px 'Segoe UI', Arial, sans-serif; fill: #211b3c; }
+      .subtitle { font: 400 16px 'Segoe UI', Arial, sans-serif; fill: #6b6680; }
+      .group-title { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #5d5678; letter-spacing: 1px; }
+      .box-title { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #211b3c; }
+      .box-body { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #68627c; }
+      .label { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #71698e; }
+      .step-number { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #fff; }
+      .step-title { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #211b3c; }
+      .step-body { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #756e88; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1080" fill="url(#background)"/>
+  <text x="80" y="75" class="title">SOLFA AI — architecture pipeline complete</text>
+  <text x="80" y="108" class="subtitle">De l'enregistrement vocal a la transcription Tonic Sol-fa, puis a l'edition et au PDF.</text>
+
+  <rect x="70" y="145" width="1460" height="330" rx="24" fill="#ffffff" fill-opacity=".75" stroke="#dfdced"/>
+  <text x="100" y="180" class="group-title">COUCHE UTILISATEUR ET ORCHESTRATION</text>
+
+  <g filter="url(#shadow)">
+    <rect x="105" y="220" width="240" height="185" rx="18" fill="#fff" stroke="#d9d4f5"/>
+    <rect x="105" y="220" width="240" height="9" rx="5" fill="url(#purple)"/>
+    <text x="130" y="265" class="box-title">Navigateur</text>
+    <text x="130" y="296" class="box-body">Dashboard</text>
+    <text x="130" y="320" class="box-body">Creation / upload audio</text>
+    <text x="130" y="344" class="box-body">Validation musicale</text>
+    <text x="130" y="368" class="box-body">Editeur Sol-fa / paroles</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="410" y="220" width="270" height="185" rx="18" fill="#fff" stroke="#d9d4f5"/>
+    <rect x="410" y="220" width="270" height="9" rx="5" fill="url(#purple)"/>
+    <text x="435" y="265" class="box-title">Next.js Web</text>
+    <text x="435" y="296" class="box-body">React + TypeScript</text>
+    <text x="435" y="320" class="box-body">Interface responsive</text>
+    <text x="435" y="344" class="box-body">Client REST typé</text>
+    <text x="435" y="368" class="box-body">Progression du job IA</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="745" y="220" width="285" height="185" rx="18" fill="#fff" stroke="#d9d4f5"/>
+    <rect x="745" y="220" width="285" height="9" rx="5" fill="#3b327b"/>
+    <text x="770" y="265" class="box-title">NestJS API</text>
+    <text x="770" y="296" class="box-body">Projets et utilisateurs</text>
+    <text x="770" y="320" class="box-body">Upload audio et droits</text>
+    <text x="770" y="344" class="box-body">Jobs BullMQ</text>
+    <text x="770" y="368" class="box-body">Parametres et resultats</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1095" y="220" width="285" height="185" rx="18" fill="#fff" stroke="#c9e8e3"/>
+    <rect x="1095" y="220" width="285" height="9" rx="5" fill="url(#teal)"/>
+    <text x="1120" y="265" class="box-title">PostgreSQL</text>
+    <text x="1120" y="296" class="box-body">User / Project</text>
+    <text x="1120" y="320" class="box-body">AnalysisJob</text>
+    <text x="1120" y="344" class="box-body">DetectedEvent Sol-fa</text>
+    <text x="1120" y="368" class="box-body">Lyrics / Export</text>
+  </g>
+
+  <path d="M345 312 H410" stroke="#7c72a6" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="350" y="295" class="label">HTTPS / REST</text>
+  <path d="M680 312 H745" stroke="#7c72a6" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="685" y="295" class="label">API REST</text>
+  <path d="M1030 312 H1095" stroke="#7c72a6" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1037" y="295" class="label">Prisma</text>
+
+  <rect x="70" y="520" width="1460" height="310" rx="24" fill="#ffffff" fill-opacity=".75" stroke="#dfdced"/>
+  <text x="100" y="555" class="group-title">COUCHE TRAITEMENT AUDIO ET INTELLIGENCE MUSICALE</text>
+
+  <g filter="url(#shadow)">
+    <rect x="135" y="595" width="270" height="165" rx="18" fill="#fff" stroke="#f0dfca"/>
+    <rect x="135" y="595" width="270" height="9" rx="5" fill="#e69155"/>
+    <text x="160" y="640" class="box-title">Stockage audio</text>
+    <text x="160" y="671" class="box-body">WAV / MP3 / M4A</text>
+    <text x="160" y="695" class="box-body">Fichiers source</text>
+    <text x="160" y="719" class="box-body">PDF a venir</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="500" y="595" width="270" height="165" rx="18" fill="#fff" stroke="#f2d7ed"/>
+    <rect x="500" y="595" width="270" height="9" rx="5" fill="#c026d3"/>
+    <text x="525" y="640" class="box-title">Redis / BullMQ</text>
+    <text x="525" y="671" class="box-body">Queue audio-analysis</text>
+    <text x="525" y="695" class="box-body">QUEUED → PROCESSING</text>
+    <text x="525" y="719" class="box-body">Progression et retries</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="865" y="595" width="270" height="165" rx="18" fill="#fff" stroke="#c9e8e3"/>
+    <rect x="865" y="595" width="270" height="9" rx="5" fill="url(#teal)"/>
+    <text x="890" y="640" class="box-title">Worker audio NestJS</text>
+    <text x="890" y="671" class="box-body">Lit le fichier source</text>
+    <text x="890" y="695" class="box-body">Appelle FastAPI</text>
+    <text x="890" y="719" class="box-body">Persiste les événements</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1230" y="595" width="270" height="165" rx="18" fill="#fff" stroke="#c7d9f5"/>
+    <rect x="1230" y="595" width="270" height="9" rx="5" fill="#2563eb"/>
+    <text x="1255" y="640" class="box-title">FastAPI IA</text>
+    <text x="1255" y="671" class="box-body">Lecture WAV PCM</text>
+    <text x="1255" y="695" class="box-body">Pitch et notes MIDI</text>
+    <text x="1255" y="719" class="box-body">Tonalite, tempo, Sol-fa</text>
+  </g>
+
+  <path d="M880 405 V505 H270 V595" fill="none" stroke="#e69155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="370" y="493" class="label">fichier audio</text>
+  <path d="M890 405 V500 H635 V595" fill="none" stroke="#c026d3" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="675" y="493" class="label">enqueue</text>
+  <path d="M770 678 H865" stroke="#c026d3" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="785" y="660" class="label">job</text>
+  <path d="M1135 678 H1230" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1148" y="660" class="label">HTTP interne</text>
+  <path d="M1230 735 H1135" stroke="#14b8a6" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1148" y="755" class="label">resultat IA</text>
+  <path d="M865 735 H800 V850 H1030 V405" fill="none" stroke="#14b8a6" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="825" y="842" class="label">persist</text>
+
+  <rect x="70" y="870" width="1460" height="155" rx="24" fill="#211b3c"/>
+  <text x="100" y="907" class="group-title" fill="#c9c2e7">PIPELINE METIER V1</text>
+  <g>
+    <circle cx="145" cy="955" r="21" fill="#6558d9"/><text x="140" y="960" class="step-number">1</text>
+    <text x="180" y="950" class="step-title" fill="#fff">Créer</text><text x="180" y="970" class="step-body" fill="#c9c2e7">titre + projet</text>
+    <path d="M300 955 H350" stroke="#a79de0" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="395" cy="955" r="21" fill="#6558d9"/><text x="390" y="960" class="step-number">2</text>
+    <text x="430" y="950" class="step-title" fill="#fff">Acquérir</text><text x="430" y="970" class="step-body" fill="#c9c2e7">micro / upload</text>
+    <path d="M550 955 H600" stroke="#a79de0" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="645" cy="955" r="21" fill="#6558d9"/><text x="640" y="960" class="step-number">3</text>
+    <text x="680" y="950" class="step-title" fill="#fff">Analyser</text><text x="680" y="970" class="step-body" fill="#c9c2e7">job + FastAPI</text>
+    <path d="M800 955 H850" stroke="#a79de0" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="895" cy="955" r="21" fill="#6558d9"/><text x="890" y="960" class="step-number">4</text>
+    <text x="930" y="950" class="step-title" fill="#fff">Valider</text><text x="930" y="970" class="step-body" fill="#c9c2e7">tonalite + tempo</text>
+    <path d="M1060 955 H1110" stroke="#a79de0" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="1155" cy="955" r="21" fill="#14b8a6"/><text x="1150" y="960" class="step-number">5</text>
+    <text x="1190" y="950" class="step-title" fill="#fff">Editer</text><text x="1190" y="970" class="step-body" fill="#c9c2e7">Sol-fa + paroles</text>
+    <path d="M1320 955 H1370" stroke="#a79de0" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="1415" cy="955" r="21" fill="#14b8a6"/><text x="1410" y="960" class="step-number">6</text>
+    <text x="1450" y="950" class="step-title" fill="#fff">Exporter</text><text x="1450" y="970" class="step-body" fill="#c9c2e7">PDF / lecture</text>
+  </g>
+</svg>
